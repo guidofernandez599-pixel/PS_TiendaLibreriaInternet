@@ -21,7 +21,7 @@ Por cada caso **normal** se incluyen casos de **borde**, **error**, **vacío**, 
 | P-01 | Catálogo con artículos disponibles y agotados (`Tapas para anillado`, stock `0`) | Abrir `index.html` y seleccionar categoría `escolares` | Muestra los artículos de la categoría con precio, unidad y badge `En stock` o `Agotado` | normal | PASA |
 | P-02 | Texto `"marcadores"` en `#buscador` | Escribir en el buscador | Filtra y muestra coincidencias en menos de 2 segundos con precio y stock actualizado | normal | PASA |
 | P-03 | Texto `"producto inexistente xyz"` en `#buscador` | Escribir en el buscador | Muestra el aviso `"No se encontraron productos con ese criterio de búsqueda."` en vez de pantalla vacía | vacío | PASA |
-| P-04 | Pantalla móvil de `360 px` de ancho | Inspeccionar `index.html` y `admin.html` | Sin desplazamiento horizontal y botones principales de al menos `44 × 44 px` | borde | PASA |
+| P-04 | Vista simulada en pantalla móvil de `360 px` de ancho | Inspeccionar `index.html` y `admin.html` | Sin desplazamiento horizontal y botones principales de al menos `44 × 44 px` | borde | PASA |
 
 ---
 
@@ -62,7 +62,7 @@ Por cada caso **normal** se incluyen casos de **borde**, **error**, **vacío**, 
 
 ---
 
-## 5. Seguridad, sesión y disponibilidad del servidor (RNF-07, HU-05, Guía 12 y 13)
+## 5. Seguridad, sesión y disponibilidad del servidor (RNF-07, HU-05)
 
 | Id | Entrada | Acción | Resultado esperado | Tipo | Resultado |
 |---|---|---|---|---|---|
@@ -93,11 +93,11 @@ Tras corregir las validaciones de fecha en backend y el manejo del estado de err
 
 | Id | Resultado | Nota |
 |---|---|---|
-| P-01 a P-26 | **PASA** | Matriz completa verificada de punta a punta en navegador (desktop y vista móvil `360 px`) y endpoints PHP/PDO. |
+| P-01 a P-26 | **PASA** | Matriz completa verificada de punta a punta en navegador (desktop y simulacion de vista en pantalla móvil `360 px`) y endpoints PHP/PDO. |
 
 ---
 
-## Lista de verificación de cumplimiento (Rúbrica Laboratorio 3)
+## Lista de verificación de cumplimiento 
 
 - **Base de datos (`esquema.sql`):** Normalizada (`categorias`, `proveedores`, `productos`, `usuarios`, `reservas`, `reserva_detalle`), con llaves primarias y foráneas (`InnoDB`), `utf8mb4`, `DECIMAL(10,2)` para dinero y sin columnas redundantes (`disponible` se calcula con `stock > 0`).
 - **Backend y seguridad (PHP + PDO):** Endpoints en JSON con `Content-Type: application/json`, consultas con `prepare`/`bindValue` en todos los parámetros, tipos numéricos convertidos (`(float)`, `(int)`), contraseñas almacenadas con `password_hash` y rutas privadas protegidas con sesión (`401` sin sesión).

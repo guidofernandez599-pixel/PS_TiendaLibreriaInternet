@@ -47,7 +47,7 @@ Internet Librería Level Up Store registra el inventario en 3 cuadernos físicos
 
 Este registro presenta tres dificultades documentadas durante la entrevista del 14 de noviembre de 2026:
 
-**Inventario manual.** Entre el 1 y el 31 de agosto de 2026 se encontraron 24 productos que no fueron registrados en el inventario hasta la fecha. Un total aproximado de 5 clientes por día preguntaron precios y si había disponibles, pero la respuesta suele tardar y, si no hay existencias, la respuesta suele ser "para la siguiente semana". La propietaria indica que 2 de cada 10 clientes suelen irse sin llevarse su producto.
+**Inventario manual.** Entre el 1 y el 31 de agosto de 2026 se encontraron 24 productos que no fueron registrados en el inventario hasta la fecha, de los cuales se pudo verificar que 10 productos se encontraban con stock y 14 ya se habían agotado. Un total aproximado de 5 clientes por día preguntaron precios y si había disponibles, pero la respuesta suele tardar y, si no hay existencias, la respuesta suele ser "para la siguiente semana". La propietaria indica que 2 de cada 10 clientes suelen irse sin llevarse su producto.
 
 **Lentitud de consulta.** Para verificar precios, stocks o productos nuevos, es necesario revisar los cuadernos hoja por hoja; los productos nuevos se anotan en orden de llegada pero eso hace difícil organizarlos en sus categorías de búsqueda. Quien atiende pierde entre 3 y 10 minutos buscando el cuaderno correcto y revisando los apuntes, lo que causa demoras cuando la tienda tiene varios clientes esperando ser atendidos también.
 
@@ -175,10 +175,10 @@ Verificación y cierre
 
 | Semana | Fechas | Paquete | Entregable |
 |---|---|---|---|
-| 1 | 16 al 20 de noviembre de 2026 | 1.1 a 1.4 | Propuesta completa |
-| 2 | 23 al 27 de noviembre de 2026 | 2.1 a 2.4 | Marco teórico y requerimientos |
-| 3 | 30 de noviembre al 4 de diciembre de 2026 | 3.1 a 3.3 | Sistema funcionando con base de datos |
-| 4 | 7 al 11 de diciembre de 2026 | 4.1 a 4.3 | Sistema respaldado y documento final |
+| 1 | 11 al 17 de noviembre de 2026 | 1.1 a 1.4 | Propuesta completa |
+| 2 | 18 al 24 de noviembre de 2026 | 2.1 a 2.4 | Marco teórico y requerimientos |
+| 3 | 25 de noviembre al 4 de diciembre de 2026 | 3.1 a 3.3 | Sistema funcionando con base de datos |
+| 4 | 5 al 9 de diciembre de 2026 | 4.1 a 4.3 | Sistema respaldado y documento final |
 
 ---
 
@@ -199,5 +199,3 @@ El presente documento describe el desarrollo de un sistema web de gestión de in
 El proyecto continúa el trabajo iniciado en el módulo de Programación Web, donde se construyó y publicó la interfaz web del negocio con su catálogo en línea, buscador y bandeja de compras. Aquella primera versión almacenaba los productos en archivos estáticos (JSON y JavaScript), lo que permitía mostrar el catálogo pero no actualizar el stock ni guardar las reservas realizadas por los clientes. Este módulo completa el sistema incorporando una base de datos y la lógica de servidor necesaria para administrar las existencias y las reservas en tiempo real.
 
 El documento se organiza en cinco partes. La primera presenta la propuesta: el problema, los objetivos, la justificación, el alcance y el cronograma. La segunda desarrolla el marco teórico y la recopilación de información mediante entrevistas en la tienda. La tercera detalla el desarrollo: requerimientos, historias de usuario, construcción de la base de datos y pruebas. La cuarta aborda la puesta en producción, los respaldos y los costos operativos. La quinta presenta las conclusiones y recomendaciones.
-
----
