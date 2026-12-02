@@ -114,9 +114,17 @@ try {
         $estado = trim((string)($_GET['estado'] ?? 'activa'));
         $q = trim((string)($_GET['q'] ?? ''));
 
-        $reservasHoy = (int)$pdo
-            ->query("SELECT COUNT(*) FROM reservas WHERE estado = 'activa' AND fecha_retiro = CURDATE()")
-            ->fetchColumn();
+        $stmtResumen = $pdo->query("
+            SELECT
+                COUNT(DISTINCT CASE WHEN r.estado <> 'cancelada' THEN r.id END) AS pedidos,
+                COALESCE(SUM(CASE WHEN r.estado <> 'cancelada' THEN d.cantidad * d.precio_unitario ELSE 0 END), 0) AS total,
+                COUNT(DISTINCT CASE WHEN r.estado = 'activa' THEN r.id END) AS pendientes
+            FROM reservas r
+            LEFT JOIN reserva_detalle d ON d.reserva_id = r.id
+            WHERE r.fecha_retiro = CURDATE()
+        ");
+        $filaResumen = $stmtResumen->fetch() ?: ['pedidos' => 0, 'total' => 0, 'pendientes' => 0];
+        $reservasHoy = (int)$filaResumen['pendientes'];
 
         $condiciones = [];
         $params = [];
@@ -182,6 +190,11 @@ try {
 
         responderJson([
             'reservas_hoy' => $reservasHoy,
+            'resumen_hoy'  => [
+                'pedidos'    => (int)$filaResumen['pedidos'],
+                'total'      => round((float)$filaResumen['total'], 2),
+                'pendientes' => $reservasHoy,
+            ],
             'reservas'     => $reservas,
         ]);
     }

@@ -6,6 +6,8 @@ const loginError = document.querySelector("#login-error");
 const adminSaludo = document.querySelector("#admin-saludo");
 
 const conteoHoy = document.querySelector("#conteo-hoy");
+const numPedidosHoy = document.querySelector("#num-pedidos-hoy");
+const numTotalHoy = document.querySelector("#num-total-hoy");
 const textoHoy = document.querySelector("#texto-hoy");
 const filtroReservasQ = document.querySelector("#filtro-reservas-q");
 const filtroReservasEstado = document.querySelector("#filtro-reservas-estado");
@@ -49,10 +51,20 @@ async function verificarSesion() {
   }
 }
 
-function activarVistaLogin() {
+function activarVistaLogin(mensaje = "") {
   vistaLogin.hidden = false;
   vistaPanel.hidden = true;
   btnCerrarSesion.hidden = true;
+  mostrarMensaje(loginError, mensaje, "error");
+  document.querySelector("#login-usuario")?.focus();
+}
+
+function manejarSesionExpirada(resp) {
+  if (resp.status === 401) {
+    activarVistaLogin("La sesión terminó. Vuelve a entrar.");
+    return true;
+  }
+  return false;
 }
 
 function activarVistaAutenticada(nombre) {
@@ -79,6 +91,11 @@ formLogin?.addEventListener("submit", async (e) => {
     });
     const datos = await resp.json();
     if (!resp.ok) {
+      const campoPass = document.querySelector("#login-password");
+      if (campoPass) {
+        campoPass.value = "";
+        campoPass.focus();
+      }
       mostrarMensaje(loginError, datos.error || "Credenciales inválidas.", "error");
       return;
     }
@@ -123,17 +140,21 @@ async function cargarReservas() {
 
   try {
     const resp = await fetch(`api/reservas.php?${params.toString()}`);
-    if (resp.status === 401) {
-      activarVistaLogin();
-      return;
-    }
+    if (manejarSesionExpirada(resp)) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const datos = await resp.json();
 
-    const hoy = Number(datos.reservas_hoy || 0);
-    conteoHoy.textContent = String(hoy);
-    textoHoy.textContent = hoy === 0
-      ? "No hay retiros pendientes para hoy"
-      : `${hoy === 1 ? "reserva activa" : "reservas activas"} para hoy`;
+    const resumen = datos.resumen_hoy || {};
+    const pendientes = Number(resumen.pendientes ?? datos.reservas_hoy ?? 0);
+    const pedidosHoy = Number(resumen.pedidos ?? pendientes);
+    const totalHoy = Number(resumen.total ?? 0);
+
+    if (numPedidosHoy) numPedidosHoy.textContent = String(pedidosHoy);
+    if (numTotalHoy) numTotalHoy.textContent = `Bs ${totalHoy.toFixed(2)}`;
+    conteoHoy.textContent = String(pendientes);
+    if (textoHoy) {
+      textoHoy.textContent = pendientes === 0 ? "Sin pendientes hoy" : "Por entregar hoy";
+    }
 
     pintarReservas(datos.reservas || [], estado);
   } catch {
@@ -198,6 +219,7 @@ listaReservas?.addEventListener("click", async (e) => {
 
   const id = Number(btn.dataset.id);
   const estado = btn.dataset.estado;
+  btn.disabled = true;
 
   try {
     const resp = await fetch("api/reservas.php", {
@@ -205,8 +227,10 @@ listaReservas?.addEventListener("click", async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, estado }),
     });
+    if (manejarSesionExpirada(resp)) return;
     const datos = await resp.json();
     if (!resp.ok) {
+      btn.disabled = false;
       mostrarMensaje(estadoReservas, datos.error || "No se pudo actualizar la reserva.", "error");
       return;
     }
@@ -214,6 +238,7 @@ listaReservas?.addEventListener("click", async (e) => {
     cargarReservas();
     cargarInventario();
   } catch {
+    btn.disabled = false;
     mostrarMensaje(estadoReservas, "Error de conexión al actualizar la reserva.", "error");
   }
 });
@@ -225,6 +250,8 @@ filtroReservasEstado?.addEventListener("change", () => cargarReservas());
 async function cargarInventario() {
   try {
     const resp = await fetch("api/productos.php");
+    if (manejarSesionExpirada(resp)) return;
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const datos = await resp.json();
     catalogoAdmin = datos.productos || [];
     pintarInventario();
@@ -281,20 +308,24 @@ listaInventario?.addEventListener("click", async (e) => {
   const precio = Number(fila.querySelector(".input-precio").value);
   const stock = Number(fila.querySelector(".input-stock").value);
 
+  btn.disabled = true;
   try {
     const resp = await fetch("api/productos.php", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, precio, stock }),
     });
+    if (manejarSesionExpirada(resp)) return;
     const datos = await resp.json();
     if (!resp.ok) {
+      btn.disabled = false;
       mostrarMensaje(estadoInventario, datos.error || "No se pudo guardar.", "error");
       return;
     }
     mostrarMensaje(estadoInventario, `Producto #${id} actualizado (Bs ${precio.toFixed(2)}, stock ${stock}).`, "ok");
     cargarInventario();
   } catch {
+    btn.disabled = false;
     mostrarMensaje(estadoInventario, "Error de conexión al guardar.", "error");
   }
 });
@@ -320,6 +351,7 @@ formNuevoProducto?.addEventListener("submit", async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (manejarSesionExpirada(resp)) return;
     const datos = await resp.json();
     if (!resp.ok) {
       mostrarMensaje(estadoNuevoProducto, datos.error || "No se pudo registrar el producto.", "error");

@@ -186,9 +186,37 @@ INSERT INTO reservas (id, cliente_nombre, cliente_celular, fecha_retiro, notas, 
   (2, 'Juan Pérez',   '76543210', CURDATE() + INTERVAL 1 DAY, 'Lista escolar parcial',    'activa'),
   (3, 'Ana García',   '69876543', CURDATE() + INTERVAL 2 DAY, 'Envolver para regalo',     'activa');
 
+
+-- Desde el Día 13 el sistema tiene una parte privada: el panel de la dueña.
+-- Aquí se guarda quién puede entrar. La contraseña NO se guarda: se guarda
+-- su hash, un resumen del que no se puede volver a la contraseña.
+
 INSERT INTO reserva_detalle (reserva_id, producto_id, cantidad, precio_unitario) VALUES
   (1, 9,  2, 18.00),
   (1, 1,  3,  1.50),
   (2, 12, 1, 35.00),
   (3, 31, 1, 45.00);
 
+CREATE TABLE usuarios (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  usuario    VARCHAR(40)  NOT NULL UNIQUE,
+  nombre     VARCHAR(100) NOT NULL,
+  clave_hash VARCHAR(255) NOT NULL
+);
+
+-- VARCHAR(255) aunque el hash de hoy mide 60: password_hash() puede pasar a
+-- un método más fuerte y más largo en una versión futura de PHP.
+
+-- La dueña, con una contraseña DE EJEMPLO, para probar en clase:
+--     usuario: duena      contraseña: pan-del-barrio
+-- Al instalar el sistema para el cliente se cambia por una nueva, y la nueva
+-- no se escribe en ningún archivo del repositorio. El hash se generó con:
+--     php -r "echo password_hash('pan-del-barrio', PASSWORD_DEFAULT);"
+--
+-- Para cambiarla, se genera el hash de la nueva con esa misma línea (con la
+-- contraseña nueva en lugar de pan-del-barrio) y se guarda, por ejemplo en la
+-- pestaña SQL de phpMyAdmin:
+--     UPDATE usuarios SET clave_hash = 'EL-HASH-QUE-SALIÓ' WHERE usuario = 'duena';
+
+INSERT INTO usuarios (usuario, nombre, clave_hash) VALUES
+  ('duena', 'Elena Rivas', '$2y$12$xL0k5ulKs5.50EQ5.5LzRuJQyp5m4EvaGiMG17IooKGJmQvvod/5C');

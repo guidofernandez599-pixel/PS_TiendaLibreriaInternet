@@ -1370,6 +1370,30 @@ input[type="submit"],
   color: var(--color-principal);
 }
 
+.admin-resumen-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.admin-resumen-numeros > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-width: 90px;
+}
+
+.admin-resumen-numeros dt {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.admin-resumen-numeros dd {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;

@@ -4,8 +4,8 @@
 **Estudiante / Desarrollador:** Guido Fernandez Ajno  
 **Clientes:** Bragin Quispe Mamani y Lucy Gladys Fernandez Ajno  
 **Ubicación:** Colquencha, La Paz - Bolivia  
-**Fecha de Actualización:** 27 de Octubre de 2026 (Cierre de jornada)  
-**Versión:** 2.2 (Carga Remota con Fetch/jQuery, Redes Sociales y Reorganización de Imágenes)  
+**Fecha de Actualización:** 1 de Diciembre de 2026  
+**Versión:** 2.3 (Mejoras de Sesión, Resumen del Día y Manejo de 401 en Panel Administrativo)  
 
 ---
 
@@ -219,4 +219,25 @@ Para retomar el proyecto el día siguiente, se establecen las siguientes priorid
 5. **Comenzar con la Prioridad 1:** Implementar el carrito básico con `localStorage` en `eventos.js` y `render.js`.
 
 ---
-*Fin del registro de actividades del 27 de Octubre de 2026. Proyecto listo para continuar mañana.*
+
+## 8. Bitácora de Trabajo Realizado Hoy (1 de Diciembre de 2026)
+
+### 8.1 Análisis Comparativo con Archivos de Ejemplo del Docente (Inicio de Sesión y Panel)
+Se compararon los archivos de referencia entregados por el docente (*Panadería del Barrio*: `sesion.php`, `login.php`, `panel.php`, `panel.html`, `panel.js` y `app.js`) frente a la arquitectura actual de **Level Up Store**:
+* **`app.js`:** En el ejemplo del docente cumplía la función de catálogo público y envío de pedidos; en Level Up Store esa funcionalidad ya estaba implementada de forma más completa en `eventos.js`, `render.js` y `tablero.js` (conectados a `api/productos.php` y `api/reservas.php`), por lo que no se reemplazó para evitar conflictos.
+* **`login.php`, `panel.html` y `panel.js`:** El proyecto ya contaba con `api/auth.php`, `admin.html` y `admin.js`, que además del inicio/cierre de sesión incluyen gestión de reservas (búsqueda, filtros, entrega, cancelación con reintegro de stock, reversión) y gestión de inventario/precios.
+
+### 8.2 Mejoras Integradas al Proyecto
+Tomando las mejores prácticas de los archivos del ejemplo, se aplicaron las siguientes mejoras:
+* **Seguridad de cookies de sesión (`api/conexion.php`):** Se configuró `session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax'])` antes de `session_start()` para proteger la cookie de sesión frente a XSS y envíos entre sitios (CSRF).
+* **Resumen del día en 3 indicadores (`api/reservas.php`, `admin.html`, `estilos.css`, `admin.js`):** Se amplió `GET api/reservas.php` para devolver `resumen_hoy` (`pedidos`, `total` en Bs y `pendientes` para `CURDATE()`, excluyendo canceladas) y se actualizó el encabezado del panel con un `<dl class="admin-resumen-numeros">` accesible.
+* **Manejo uniforme de sesión expirada (`401`) y prevención de doble envío (`admin.js`):**
+  * Se agregó `manejarSesionExpirada(resp)` en todas las peticiones protegidas (`cargarReservas`, `cargarInventario`, actualización de reservas, edición y registro de productos) para redirigir al login con aviso si la sesión caduca.
+  * Al fallar el inicio de sesión, se limpia `#login-password` y se le devuelve el foco.
+  * Se deshabilitan temporalmente los botones de acción (`btn.disabled = true`) durante peticiones `PATCH`/`PUT` para evitar envíos duplicados por doble clic.
+
+### 8.3 Verificación
+* Se validó la sintaxis PHP de `api/conexion.php` y `api/reservas.php` con `php -l` sin errores.
+
+---
+*Fin del registro de actividades del 1 de Diciembre de 2026.*

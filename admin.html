@@ -51,8 +51,20 @@
                     <p id="admin-saludo" class="admin-saludo"></p>
                 </div>
                 <div class="admin-resumen-hoy" id="resumen-hoy" aria-live="polite">
-                    <span class="resumen-numero" id="conteo-hoy">0</span>
-                    <span class="resumen-etiqueta" id="texto-hoy">Reservas activas para hoy</span>
+                    <dl class="admin-resumen-numeros">
+                        <div>
+                            <dt>Reservas hoy</dt>
+                            <dd class="resumen-numero" id="num-pedidos-hoy">0</dd>
+                        </div>
+                        <div>
+                            <dt>Total del día</dt>
+                            <dd class="resumen-numero" id="num-total-hoy">Bs 0.00</dd>
+                        </div>
+                        <div>
+                            <dt id="texto-hoy">Por entregar</dt>
+                            <dd class="resumen-numero" id="conteo-hoy">0</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
 
