@@ -199,3 +199,53 @@ El presente documento describe el desarrollo de un sistema web de gestión de in
 El proyecto continúa el trabajo iniciado en el módulo de Programación Web, donde se construyó y publicó la interfaz web del negocio con su catálogo en línea, buscador y bandeja de compras. Aquella primera versión almacenaba los productos en archivos estáticos (JSON y JavaScript), lo que permitía mostrar el catálogo pero no actualizar el stock ni guardar las reservas realizadas por los clientes. Este módulo completa el sistema incorporando una base de datos y la lógica de servidor necesaria para administrar las existencias y las reservas en tiempo real.
 
 El documento se organiza en cinco partes. La primera presenta la propuesta: el problema, los objetivos, la justificación, el alcance y el cronograma. La segunda desarrolla el marco teórico y la recopilación de información mediante entrevistas en la tienda. La tercera detalla el desarrollo: requerimientos, historias de usuario, construcción de la base de datos y pruebas. La cuarta aborda la puesta en producción, los respaldos y los costos operativos. La quinta presenta las conclusiones y recomendaciones.
+
+
+## Conclusiones
+
+Cada conclusión responde a un objetivo específico y se apoya en evidencia del
+propio proyecto.
+
+1. **Se diseñó la base de datos relacional** (`level_up_store`) con categorías,
+   proveedores, productos, reservas, detalle de reserva y usuarios, vinculando
+   los artículos con su precio, unidad, stock y fecha de retiro. El catálogo
+   de las cuatro líneas de la tienda migra desde `datos.json` hacia tablas en
+   MySQL, y los casos de prueba de catálogo confirman que los productos,
+   precios y existencias provienen de la base de datos.
+
+2. **Se implementó el registro de reservas desde el navegador** con validación
+   en el servidor mediante PHP y PDO: las pruebas con campos obligatorios
+   vacíos, stock insuficiente o fecha anterior impiden guardar registros
+   incompletos o inconsistentes, y descuentan las unidades disponibles al
+   confirmar la reserva.
+
+3. **Se implementó la consulta rápida por nombre, categoría y reservas.**
+   El sistema filtra productos y muestra su disponibilidad en pantalla, y en
+   el panel administrativo distingue el caso en que no existen reservas
+   pendientes o coincidencias en lugar de dejar la vista vacía.
+
+4. **Se verificó el sistema** mediante una matriz de casos de prueba que cubre
+   catálogo, búsqueda, registro de reservas, control de stock, estados de
+   interfaz, caída de conexión con la base de datos y acceso restringido al
+   panel administrativo. Los ajustes detectados durante las corridas en XAMPP
+   se corrigieron y se validaron en una nueva ejecución.
+
+## Recomendaciones
+
+Las recomendaciones describen lo que quedó fuera del alcance del proyecto y
+conviene hacer más adelante.
+
+1. **Capacitar a quienes atienden en el mostrador y en el área de internet**
+   en el uso del catálogo y del panel antes de dejar de lado los tres cuadernos
+   físicos. Conviene un periodo de uso paralelo breve para registrar ventas y
+   reservas al momento y evitar que el stock quede desactualizado.
+
+2. **Automatizar y programar las copias de seguridad** mediante `respaldo.sh`
+   cuando el sistema pase a un servidor en línea, guardando respaldos
+   periódicos de `level_up_store` fuera del equipo local para evitar pérdidas
+   como la ocurrida al mojarse el cuaderno en diciembre de 2025.
+
+3. **Evaluar en una etapa posterior** funciones que quedaron fuera del
+   alcance, como facturación electrónica, control automático de tiempo en las
+   computadoras de internet o envío automático de mensajes por WhatsApp, solo
+   si la operación de la tienda en Colquencha lo requiere.
