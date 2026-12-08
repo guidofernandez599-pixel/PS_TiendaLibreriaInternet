@@ -242,8 +242,7 @@ conviene hacer más adelante.
 
 2. **Automatizar y programar las copias de seguridad** mediante `respaldo.sh`
    cuando el sistema pase a un servidor en línea, guardando respaldos
-   periódicos de `level_up_store` fuera del equipo local para evitar pérdidas
-   como la ocurrida al mojarse el cuaderno en diciembre de 2025.
+   periódicos de `level_up_store` fuera del equipo local para evitar pérdidas como lo que ocurrió al mojarse el cuaderno en diciembre del 2025.
 
 3. **Evaluar en una etapa posterior** funciones que quedaron fuera del
    alcance, como facturación electrónica, control automático de tiempo en las

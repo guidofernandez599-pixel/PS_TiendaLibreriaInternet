@@ -6,31 +6,31 @@
 
 ## El problema
 
-Internet Librería Level Up Store registra su inventario de productos en tres cuadernos físicos (uno para materiales escolares, uno para regalos y otro para cosméticos) que a veces no están a la mano en el mostrador. Cuando hay varios clientes esperando o se consulta un artículo recién llegado, revisar los apuntes toma entre 3 y 10 minutos, se desconoce con certeza el stock disponible y 2 de cada 10 clientes suelen retirarse sin comprar. Además, al ser un registro físico único, un accidente como el ocurrido en diciembre de 2025 al mojarse un cuaderno puede hacer perder los encargos de toda una semana.
+La tienda lleva el control de sus productos en tres cuadernos físicos (regalos, útiles escolares y cosméticos) que a veces no están a la mano en el mostrador. Cuando hay fila o se consulta mercadería recién llegada, buscar un precio o revisar existencias tarda entre 3 y 10 minutos, no siempre se sabe cuánto queda y 2 de cada 10 clientes suelen irse sin comprar. Además, al no tener copia, un accidente como el ocurrido en diciembre de 2025 al mojarse un cuaderno puede hacer perder los encargos de toda la semana.
 
 ## Qué hace el sistema
 
-- Muestra el catálogo de las 4 categorías del local (escolares, regalos, cosméticos e internet) con búsqueda rápida y filtros desde el navegador
-- Registra reservas anticipadas para recojo en tienda validando datos del cliente, cantidades, stock disponible y fecha de retiro
-- Permite al administrador iniciar sesión, revisar las reservas y actualizar precios o stock en la base de datos
-- Conserva los datos en MySQL con respaldo mediante exportación SQL y script de copias de seguridad
+- Muestra el catálogo de las 4 categorías del local (escolares, regalos, cosméticos e internet) con búsqueda rápida y filtros
+- Permite al administrador ver las reservas activas ordenadas por fecha de recojo y el total del día
+- Registra reservas para retiro en tienda validando datos, fechas y stock, y actualiza existencias al confirmar o cancelar
+- Funciona desde el navegador en el mostrador o en la computadora del área de internet
 
 ## Cómo se usa
 
-1. Abre el sistema en el navegador desde el servidor local (`http://localhost/PS%20Tienda%20Internet%20Libreria/`).
-2. Para consultar o reservar: busca por nombre o categoría, revisa disponibilidad y envía la reserva con los 5 datos obligatorios de retiro.
-3. Para administrar: entra al panel administrativo (`admin.html`) con usuario y contraseña (`admin` / `levelup2026` en la instalación inicial, cambiable en la base de datos).
-4. Para gestionar reservas y stock: actualiza estados de reserva (`entregada`, `cancelada` con reintegro de stock o `activa`) o ajusta cantidades y precios de los productos registrados.
+1. Abre el sistema en el navegador (`http://localhost/PS_TiendaLibreriaInternet/`).
+2. Para consultar o reservar: busca por nombre o categoría, revisa disponibilidad y envía la reserva con los datos de recojo.
+3. Para ver el día: entra al panel administrativo con usuario y contraseña.
+4. Para cerrar o cancelar: marca la reserva como entregada al entregar en tienda, o cancélala si el cliente desistió.
 
 ## Para instalarlo (parte técnica)
 
-Requiere PHP 8, Apache y MySQL/MariaDB (incluidos en XAMPP).
+Requiere PHP 8 y MySQL/MariaDB (incluidos en XAMPP).
 
-1. Coloca la carpeta del proyecto en `htdocs` de XAMPP (`C:\xampp\htdocs\PS Tienda Internet Libreria`).
-2. Inicia Apache y MySQL en XAMPP, abre `http://localhost/phpmyadmin/`, crea o importa `esquema.sql` (`level_up_store`) y cambia la contraseña inicial del usuario `admin` en la tabla `usuarios`.
-3. Configura los parámetros de conexión a la base de datos en `conexion.php` y `api/conexion.php` (en local con XAMPP: `127.0.0.1`, base `level_up_store`, usuario `root`, sin contraseña).
-4. Abre `http://localhost/PS%20Tienda%20Internet%20Libreria/` para el catálogo y `http://localhost/PS%20Tienda%20Internet%20Libreria/admin.html` para el panel administrativo.
+1. Copia la carpeta del proyecto en `htdocs` de XAMPP, con el nombre `PS_TiendaLibreriaInternet`.
+2. Inicia Apache y MySQL, abre `http://localhost/phpmyadmin/`, crea o importa `esquema.sql` (`level_up_store`) y cambia la contraseña inicial del usuario `admin` en la tabla `usuarios`.
+3. Revisa los datos de conexión a la base de datos en tu configuración PHP.
+4. Abre `http://localhost/PS_TiendaLibreriaInternet/`.
 
 ## Estado del proyecto
 
-Proyecto integrador académico (UMSA · Sede Colquencha) funcional en entorno local sobre XAMPP con PHP 8 y MySQL (`esquema.sql`, `productos.php`, `pedidos.php`, `api/*.php`, `index.html` y `admin.html`), acompañado de su matriz de pruebas (`pruebas.md`), plan de puesta en producción (`deploy.md`), presupuesto (`presupuesto.md`) y script de respaldo (`respaldo.sh`). No incluye facturación electrónica (SIN), pasarela de pagos en línea, control automático de cronómetros en equipos de internet, envío automático por API de WhatsApp ni gestión de múltiples sucursales.
+Proyecto formativo en desarrollo (UMSA · Sede Colquencha), funcional en entorno local. No incluye facturación electrónica, control automático de tiempo en equipos de internet, envío automático por WhatsApp ni gestión de múltiples sucursales (ver los límites en la propuesta).
